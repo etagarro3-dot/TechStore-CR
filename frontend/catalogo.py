@@ -59,7 +59,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": None,
         "etiqueta": "Nuevo",
         "destacado": True,
-        "imagen": "images/control_vector.svg",
+        "imagen": "images/control_vector.png",
     },
     {
         "id": 6,
@@ -71,7 +71,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": None,
         "etiqueta": None,
         "destacado": False,
-        "imagen": "images/nova_mini.svg",
+        "imagen": "images/nova_mini.png",
     },
     {
         "id": 7,
@@ -83,7 +83,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": None,
         "etiqueta": None,
         "destacado": False,
-        "imagen": "images/aerobook_16.svg",
+        "imagen": "images/aerobook_16.png",
     },
     {
         "id": 8,
@@ -95,7 +95,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": None,
         "etiqueta": None,
         "destacado": False,
-        "imagen": "images/sonora_go.svg",
+        "imagen": "images/sonora_go.png",
     },
     {
         "id": 9,
@@ -107,7 +107,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": None,
         "etiqueta": None,
         "destacado": False,
-        "imagen": "images/mouse_orbita.svg",
+        "imagen": "images/mouse_orbita.png",
     },
     {
         "id": 10,
@@ -119,6 +119,6 @@ CATALOGO_PRODUCTOS = [
         "descuento": None,
         "etiqueta": None,
         "destacado": False,
-        "imagen": "images/teclado_prisma.svg",
+        "imagen": "images/teclado_prisma.png",
     },
 ]
