@@ -1,5 +1,7 @@
 import flet as ft
 
+from frontend.catalogo import CATALOGO_PRODUCTOS
+
 
 AZUL = "#2255E9"
 TINTA = "#101B36"
@@ -17,19 +19,12 @@ CATEGORIAS = [
     ("Accesorios", ft.Icons.CABLE_ROUNDED),
 ]
 
-# Datos de muestra para las tarjetas de la portada.
-PRODUCTOS = [
-    ("celular.png", "Nova Pro 256 GB", "Naranja · 6,3 pulgadas", "₡549.900", "Nuevo"),
-    ("portatil.png", "AeroBook 14", "16 GB RAM · 512 GB SSD", "₡439.900", "−15 %"),
-    ("reloj.png", "Pulse Watch S", "GPS · 44 mm", "₡89.900", "Nuevo"),
-    ("audifonos.png", "Sonora Max", "Bluetooth · 40 h de batería", "₡129.900", "−20 %"),
-]
-
 
 def encabezado():
     marca = ft.Row(
         [
             ft.Container(
+                # Logotipo: reemplazá este rayo por ft.Image para usar tu marca.
                 ft.Icon(ft.Icons.BOLT_ROUNDED, color=BLANCO, size=29),
                 bgcolor=AZUL, border_radius=11, padding=4,
             ),
@@ -112,6 +107,7 @@ def banner():
     imagen = ft.Stack(
         [
             *aros,
+            # Banner principal: cambiá src y la descripción en semantics_label.
             ft.Image(src="images/audifonos.png", height=298, fit=ft.BoxFit.CONTAIN,
                      semantics_label="Audífonos Sonora Max en color plata"),
         ],
@@ -153,12 +149,17 @@ def categorias():
     )
 
 
-def tarjeta_producto(imagen, nombre, detalle, precio, etiqueta):
+def tarjeta_producto(producto):
+    nombre = producto["nombre"]
+    precio = f"₡{producto['precio']:,.0f}".replace(",", ".")
+    etiqueta = producto["etiqueta"]
+    if not etiqueta and producto["descuento"]:
+        etiqueta = f"−{producto['descuento']} %"
     cabecera = ft.Row(
         [
             ft.Container(
-                ft.Text(etiqueta, color=AZUL, size=12, weight=ft.FontWeight.BOLD),
-                bgcolor="#EAF0FF", border_radius=9,
+                ft.Text(etiqueta or "", color=AZUL, size=12, weight=ft.FontWeight.BOLD),
+                bgcolor="#EAF0FF" if etiqueta else None, border_radius=9,
                 padding=ft.Padding.symmetric(horizontal=10, vertical=5),
             ),
             ft.Icon(ft.Icons.FAVORITE_BORDER_ROUNDED, size=21, color=GRIS),
@@ -180,12 +181,13 @@ def tarjeta_producto(imagen, nombre, detalle, precio, etiqueta):
             [
                 cabecera,
                 ft.Container(
-                    ft.Image(src=f"images/{imagen}", fit=ft.BoxFit.CONTAIN,
-                             height=156, semantics_label=nombre),
+                    ft.Image(src=producto["imagen"], fit=ft.BoxFit.CONTAIN,
+                             height=156, semantics_label=nombre,
+                             error_content=ft.Icon(ft.Icons.IMAGE_OUTLINED, size=60, color=GRIS)),
                     alignment=ft.Alignment.CENTER, height=184,
                 ),
                 ft.Text(nombre, size=18, weight=ft.FontWeight.BOLD, color=TINTA),
-                ft.Text(detalle, size=13, color=GRIS),
+                ft.Text(producto["descripcion"], size=13, color=GRIS),
                 ft.Container(compra, margin=ft.Margin.only(top=9)),
             ],
             spacing=5, tight=True,
@@ -196,14 +198,22 @@ def tarjeta_producto(imagen, nombre, detalle, precio, etiqueta):
 
 
 def pagina_inicio():
+    clave_catalogo = ft.ScrollKey("todos_productos")
+
+    async def ver_todos(evento):
+        await evento.page.scroll_to(scroll_key=clave_catalogo, duration=350)
+
     titulo = ft.Row(
         [
             ft.Text("Productos destacados", size=25, color=TINTA,
                     weight=ft.FontWeight.BOLD, style=ft.TextStyle(letter_spacing=-0.6)),
-            ft.Row([
-                ft.Text("Ver todos", color=AZUL, weight=ft.FontWeight.W_600),
-                ft.Icon(ft.Icons.ARROW_FORWARD_ROUNDED, color=AZUL, size=18),
-            ], spacing=7, tight=True),
+            ft.Container(
+                ft.Row([
+                    ft.Text("Ver todos", color=AZUL, weight=ft.FontWeight.W_600),
+                    ft.Icon(ft.Icons.ARROW_FORWARD_ROUNDED, color=AZUL, size=18),
+                ], spacing=7, tight=True),
+                on_click=ver_todos,
+            ),
         ],
         alignment=ft.MainAxisAlignment.SPACE_BETWEEN, wrap=True, run_spacing=6,
     )
@@ -212,8 +222,19 @@ def pagina_inicio():
             banner(),
             categorias(),
             ft.Container(titulo, margin=ft.Margin.only(top=10)),
-            ft.ResponsiveRow([tarjeta_producto(*datos) for datos in PRODUCTOS],
-                             spacing=18, run_spacing=18),
+            ft.ResponsiveRow(
+                [tarjeta_producto(p) for p in CATALOGO_PRODUCTOS if p["destacado"]],
+                spacing=18, run_spacing=18,
+            ),
+            ft.Container(
+                ft.Text("Todos los productos", size=25, color=TINTA,
+                        weight=ft.FontWeight.BOLD, style=ft.TextStyle(letter_spacing=-0.6)),
+                key=clave_catalogo, margin=ft.Margin.only(top=10),
+            ),
+            ft.ResponsiveRow(
+                [tarjeta_producto(p) for p in CATALOGO_PRODUCTOS],
+                spacing=18, run_spacing=18,
+            ) if CATALOGO_PRODUCTOS else ft.Text("No hay productos disponibles.", color=GRIS),
         ],
         width=ANCHO_MAXIMO, spacing=20, tight=True,
         horizontal_alignment=ft.CrossAxisAlignment.STRETCH,

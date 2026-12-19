@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
+  <defs>
+    <linearGradient id="shell" x2="0.25" y2="1">
+      <stop stop-color="#617698"/>
+      <stop offset=".28" stop-color="#324662"/>
+      <stop offset=".75" stop-color="#1b2943"/>
+      <stop offset="1" stop-color="#0b1428"/>
+    </linearGradient>
+    <linearGradient id="trim" x2="0" y2="1">
+      <stop stop-color="#88faff"/>
+      <stop offset="1" stop-color="#3064ff"/>
+    </linearGradient>
+    <radialGradient id="rubber" cx=".38" cy=".25" r=".75">
+      <stop stop-color="#4c607d"/>
+      <stop offset=".74" stop-color="#26344b"/>
+      <stop offset="1" stop-color="#10192a"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="160" cy="183" rx="123" ry="7" fill="#152446" opacity=".09"/>
+  <path fill="#10192b" d="M57 42Q60 14 97 15L118 30H202L223 15Q260 14 263 42Z"/>
+  <path fill="url(#shell)" stroke="#101b32" stroke-width="3"
+        d="M88 23Q56 23 44 59C30 99 16 165 36 179Q51 191 69 170L107 125Q128 140 147 122H173Q192 140 213 125L251 170Q269 191 284 179C304 165 290 99 276 59Q264 23 232 23L193 29H127Z"/>
+  <path fill="none" stroke="#a5bbda" stroke-width="2" opacity=".55"
+        d="M46 62Q58 21 91 26L127 32H193L229 26Q262 21 274 62"/>
+  <path fill="#0a1529" d="M108 31L128 34H192L212 31L198 67Q196 72 188 72H132Q124 72 122 67Z"/>
+  <path fill="url(#shell)" d="M113 34L129 37H191L207 34L195 65Q194 68 189 68H131Q126 68 125 65Z"/>
+  <path fill="none" stroke="url(#trim)" stroke-width="3" stroke-linecap="round"
+        d="M113 45L122 68Q124 72 131 72H189Q196 72 198 68L207 45"/>
+  <path fill="#91f4ff" d="M150 46H156L160 53L164 46H170L160 61Z"/>
+  <g transform="translate(0 0) scale(1 1)">
+    <path fill="#111e33" d="M38 104Q43 96 57 101L90 119L62 161Q43 188 34 161Q29 145 38 104Z"/>
+    <path fill="none" stroke="url(#trim)" stroke-width="3" stroke-linecap="round" d="M41 99Q66 99 89 119L59 161"/>
+    <circle cx="126" cy="107" r="24" fill="#0a1020" stroke="#536886"/>
+    <circle cx="126" cy="106" r="20" fill="url(#trim)"/>
+    <circle cx="126" cy="105" r="18.5" fill="url(#rubber)" stroke="#101729"/>
+    <circle cx="126" cy="104" r="13" fill="#182338" stroke="#5c708e"/>
+    <circle cx="126" cy="104" r="10" fill="url(#rubber)"/>
+  </g>
+  <g transform="translate(320 0) scale(-1 1)">
+    <path fill="#111e33" d="M38 104Q43 96 57 101L90 119L62 161Q43 188 34 161Q29 145 38 104Z"/>
+    <path fill="none" stroke="url(#trim)" stroke-width="3" stroke-linecap="round" d="M41 99Q66 99 89 119L59 161"/>
+    <circle cx="126" cy="107" r="24" fill="#0a1020" stroke="#536886"/>
+    <circle cx="126" cy="106" r="20" fill="url(#trim)"/>
+    <circle cx="126" cy="105" r="18.5" fill="url(#rubber)" stroke="#101729"/>
+    <circle cx="126" cy="104" r="13" fill="#182338" stroke="#5c708e"/>
+    <circle cx="126" cy="104" r="10" fill="url(#rubber)"/>
+  </g>
+  <circle cx="82" cy="70" r="28" fill="#172439"/>
+  <path fill="url(#rubber)" stroke="#080f20" stroke-width="2" stroke-linejoin="round"
+        d="M74 46H90V62H106V78H90V94H74V78H58V62H74Z"/>
+  <path fill="#bdcbe1" d="M78 56L82 51L86 56ZM78 84L82 89L86 84ZM68 66L63 70L68 74ZM96 66L101 70L96 74Z"/>
+  <g transform="translate(238 50)">
+    <circle cy="1" r="11" fill="#091328"/>
+    <circle r="8" fill="url(#rubber)" stroke="#ffca5c" stroke-width="2"/>
+    <circle r="3" fill="#ffca5c"/>
+  </g>
+  <g transform="translate(258 70)">
+    <circle cy="1" r="11" fill="#091328"/>
+    <circle r="8" fill="url(#rubber)" stroke="#ff687a" stroke-width="2"/>
+    <circle r="3" fill="#ff687a"/>
+  </g>
+  <g transform="translate(218 70)">
+    <circle cy="1" r="11" fill="#091328"/>
+    <circle r="8" fill="url(#rubber)" stroke="#479cff" stroke-width="2"/>
+    <circle r="3" fill="#479cff"/>
+  </g>
+  <g transform="translate(238 90)">
+    <circle cy="1" r="11" fill="#091328"/>
+    <circle r="8" fill="url(#rubber)" stroke="#34e4bf" stroke-width="2"/>
+    <circle r="3" fill="#34e4bf"/>
+  </g>
+  <circle cx="160" cy="91" r="10" fill="#10182e" stroke="#506380"/>
+  <path d="M156 88A5 5 0 1 0 164 88M160 85V90" fill="none" stroke="#78ebff" stroke-width="2" stroke-linecap="round"/>
+</svg>

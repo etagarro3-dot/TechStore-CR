@@ -1,0 +1,157 @@
+# COA — Creación del catálogo temporal de productos
+
+Antes de realizar esta tarea, localiza y lee completamente el archivo `AGENTS.md` ubicado en la raíz del proyecto.
+
+Respeta estrictamente las 16 reglas permanentes de desarrollo de COA que contiene y confirma brevemente:
+
+"He leído AGENTS.md y aplicaré las 16 reglas permanentes de COA."
+
+Si el archivo no existe, está incompleto o no puedes acceder a él, informa del problema y detente antes de modificar el proyecto.
+
+## Objetivo
+
+Continuemos con el desarrollo de Tech Store utilizando Python y Flet 1.1.4.
+
+Quiero separar los datos de los productos de la interfaz actual, facilitando la modificación manual de sus nombres, categorías, precios, descripciones e imágenes.
+
+Este catálogo será temporal y posteriormente será sustituido por una fuente de datos conectada con SQLite.
+
+## 1. Catálogo temporal
+
+Crea un archivo `frontend/catalogo.py` con una lista llamada `CATALOGO_PRODUCTOS` que contenga 10 diccionarios.
+
+Cada diccionario representará un producto y deberá incluir las siguientes claves:
+
+- `id`: identificador único.
+- `nombre`: nombre del producto.
+- `categoria`: categoría correspondiente.
+- `descripcion`: descripción breve del producto.
+- `precio`: precio actual.
+- `precio_anterior`: precio anterior o `None`.
+- `descuento`: porcentaje de descuento o `None`.
+- `etiqueta`: etiqueta comercial o `None`.
+- `destacado`: valor booleano.
+- `imagen`: ruta relativa de la imagen.
+
+Conserva los cinco productos actuales y agrega otros cinco productos tecnológicos relacionados con las categorías existentes.
+
+Solo los primeros cinco productos serán destacados.
+
+Utiliza precios numéricos, identificadores únicos y caracteres en español directamente, sin secuencias Unicode innecesarias.
+
+Mantén la lista de diccionarios sencilla, organizada y fácil de modificar manualmente.
+
+No utilices programación orientada a objetos, archivos CSV, JSON ni bases de datos en esta etapa.
+
+## 2. Imágenes de los productos
+
+Crea diez archivos SVG sencillos y ligeros en `assets/images/`, uno por cada producto.
+
+No descargues recursos externos ni instales dependencias para generar las imágenes.
+
+Cada producto deberá contener su ruta relativa desde `assets/`, por ejemplo:
+
+`"imagen": "images/laptop_asus.svg"`
+
+Conecta las tarjetas existentes con el catálogo y utiliza `ft.Image` para mostrar las imágenes.
+
+Conserva un icono de respaldo compatible con Flet 1.1.4 para los casos en los que una imagen no pueda cargarse.
+
+Mantén las proporciones de las imágenes y evita deformarlas.
+
+Facilita que posteriormente pueda reemplazar manualmente los archivos SVG por imágenes JPG, PNG o WebP, modificando únicamente la ruta correspondiente en el catálogo.
+
+## 3. Conservación de la interfaz existente
+
+Conserva estrictamente el diseño actual de mi proyecto.
+
+No modifiques innecesariamente:
+
+- Colores y tipografías.
+- Dimensiones de las tarjetas.
+- Distribución de los componentes.
+- Márgenes y espaciados.
+- Proporciones de las imágenes.
+- Banners y encabezados.
+- Comportamiento responsive.
+- Desplazamiento vertical de la página.
+- Funcionalidades existentes.
+
+Reutiliza la función que construye las tarjetas de productos y realiza únicamente las modificaciones necesarias para obtener los datos desde el catálogo.
+
+No reconstruyas completamente el frontend ni aproveches esta tarea para realizar mejoras visuales, optimizaciones o refactorizaciones no solicitadas.
+
+## 4. Personalización manual
+
+Agrega comentarios breves y descriptivos en las ubicaciones correspondientes del código para facilitar la modificación manual de:
+
+- Logotipo de la tienda.
+- Imagen del banner principal.
+- Imágenes de los banners secundarios.
+- Imágenes de los productos.
+- Nombre, categoría, descripción y precio de cada producto.
+
+Si algún elemento todavía utiliza iconos o recursos gráficos en lugar de imágenes, indica dónde podría reemplazarse posteriormente, sin rediseñarlo ni modificarlo innecesariamente.
+
+## 5. Restricciones
+
+No implementes todavía:
+
+- Búsqueda de productos.
+- Filtros por categorías.
+- Carrito de compras.
+- Favoritos.
+- Inicio de sesión.
+- Programación orientada a objetos.
+- SQLite.
+- APIs.
+- Funcionalidades adicionales del backend.
+
+Esta tarea consiste exclusivamente en crear el catálogo temporal, conectarlo con la interfaz existente y facilitar su personalización manual.
+
+## 6. Compatibilidad y comprobaciones técnicas
+
+Aplica la regla 16 de `AGENTS.md` para garantizar la compatibilidad estricta con Flet 1.1.4.
+
+Consulta Context7 MCP cuando necesites verificar componentes, propiedades o parámetros cuya compatibilidad no esté confirmada.
+
+Si no encuentras documentación correspondiente a Flet 1.1.4, comprueba los componentes dudosos directamente en la biblioteca instalada mediante introspección de Python.
+
+Realiza comprobaciones técnicas breves para verificar:
+
+- La sintaxis y las importaciones de los archivos modificados.
+- La existencia de los diez productos.
+- La existencia de cinco productos destacados.
+- La existencia de las diez imágenes.
+- La validez de las rutas relativas.
+- La construcción de las tarjetas de productos sin errores.
+- La compatibilidad de los componentes nuevos o modificados con Flet 1.1.4.
+
+Agrupa las comprobaciones para evitar un consumo innecesario de solicitudes, tokens y créditos.
+
+No ejecutes el servidor web, no abras el navegador ni realices pruebas visuales automatizadas. El usuario comprobará manualmente la interfaz.
+
+## 7. Entrega final
+
+Al finalizar, indica brevemente:
+
+- Los cambios realizados.
+- Los archivos creados o modificados.
+- Las funciones y líneas aproximadas donde realizaste los cambios.
+- Cómo modificar manualmente los datos de los productos.
+- Cómo reemplazar las imágenes de los productos.
+- Dónde personalizar el logotipo y los banners.
+- Las comprobaciones técnicas realizadas y sus resultados.
+- Las comprobaciones manuales pendientes.
+
+## Cumplimiento obligatorio
+
+Respeta estrictamente las 16 reglas permanentes de desarrollo de COA establecidas en `AGENTS.md`, la arquitectura del proyecto y la compatibilidad con Flet 1.1.4.
+
+Aplica la regla 16, utiliza Context7 MCP cuando corresponda, conserva el diseño y las funcionalidades existentes, evita cambios fuera del alcance solicitado e indica los archivos y líneas modificadas.
+
+Al finalizar, confirma expresamente si leíste `AGENTS.md` y respetaste las 16 reglas permanentes. Informa cualquier incumplimiento, limitación o comprobación pendiente.
+
+No realices commits ni push automáticamente.
+
+Detente inmediatamente al completar la tarea.
