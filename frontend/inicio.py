@@ -72,7 +72,7 @@ def encabezado(boton_carrito):
     )
 
 
-def banner():
+def banner(ver_producto):
     mensaje = ft.Column(
         [
             ft.Row([
@@ -91,6 +91,7 @@ def banner():
                 ], tight=True, spacing=12),
                 margin=ft.Margin.only(top=6), bgcolor=BLANCO, border_radius=24,
                 padding=ft.Padding.symmetric(horizontal=21, vertical=13),
+                on_click=ver_producto,
             ),
         ],
         spacing=15, tight=True,
@@ -132,7 +133,8 @@ def banner():
     )
 
 
-def categorias():
+def categorias(filtrar, ver_todos):
+    opciones = [("Ver todos", ft.Icons.GRID_VIEW_ROUNDED), *CATEGORIAS]
     return ft.ResponsiveRow(
         [
             ft.Container(
@@ -140,12 +142,14 @@ def categorias():
                     ft.Icon(icono, color=AZUL, size=23),
                     ft.Text(nombre, size=14, color=TINTA, weight=ft.FontWeight.W_600),
                 ], alignment=ft.MainAxisAlignment.CENTER, spacing=8, wrap=True),
-                col={"xs": 6, "sm": 4, "lg": 2},
+                col=1,
                 bgcolor=BLANCO, border=ft.Border.all(1, BORDE), border_radius=14,
                 padding=ft.Padding.symmetric(vertical=17),
+                data=nombre, on_click=ver_todos if nombre == "Ver todos" else filtrar,
             )
-            for nombre, icono in CATEGORIAS
+            for nombre, icono in opciones
         ],
+        columns={"xs": 2, "sm": 3, "lg": len(opciones)},
         spacing=12, run_spacing=12,
     )
 
@@ -300,42 +304,59 @@ def crear_carrito():
 def pagina_inicio():
     boton_carrito, accion = crear_carrito()
     clave_catalogo = ft.ScrollKey("todos_productos")
-
-    async def ver_todos(evento):
-        await evento.page.scroll_to(scroll_key=clave_catalogo, duration=350)
-
-    titulo = ft.Row(
-        [
-            ft.Text("Productos destacados", size=25, color=TINTA,
-                    weight=ft.FontWeight.BOLD, style=ft.TextStyle(letter_spacing=-0.6)),
-            ft.Container(
-                ft.Row([
-                    ft.Text("Ver todos", color=AZUL, weight=ft.FontWeight.W_600),
-                    ft.Icon(ft.Icons.ARROW_FORWARD_ROUNDED, color=AZUL, size=18),
-                ], spacing=7, tight=True),
-                on_click=ver_todos,
-            ),
-        ],
-        alignment=ft.MainAxisAlignment.SPACE_BETWEEN, wrap=True, run_spacing=6,
+    id_producto_banner = 4
+    clave_producto = ft.ScrollKey(f"producto_{id_producto_banner}")
+    encabezado_seccion = ft.Text(
+        "Productos destacados", size=25, color=TINTA,
+        weight=ft.FontWeight.BOLD, style=ft.TextStyle(letter_spacing=-0.6),
     )
+    destacados = [tarjeta_producto(p, accion) for p in CATALOGO_PRODUCTOS if p["destacado"]]
+    productos = ft.ResponsiveRow(destacados, spacing=18, run_spacing=18)
+    titulo_catalogo = ft.Container(
+        ft.Text("Todos los productos", size=25, color=TINTA,
+                weight=ft.FontWeight.BOLD, style=ft.TextStyle(letter_spacing=-0.6)),
+        key=clave_catalogo, margin=ft.Margin.only(top=10),
+    )
+    tarjetas = []
+    for producto in CATALOGO_PRODUCTOS:
+        tarjeta = tarjeta_producto(producto, accion)
+        if producto["id"] == id_producto_banner:
+            tarjeta.key = clave_producto
+        tarjetas.append(tarjeta)
+    catalogo = ft.ResponsiveRow(
+        tarjetas,
+        spacing=18, run_spacing=18,
+    ) if CATALOGO_PRODUCTOS else ft.Text("No hay productos disponibles.", color=GRIS)
+
+    def filtrar(evento):
+        categoria = evento.control.data
+        encabezado_seccion.value = categoria
+        productos.controls = [
+            tarjeta_producto(p, accion) for p in CATALOGO_PRODUCTOS
+            if p["categoria"] == categoria
+        ]
+        titulo_catalogo.visible = catalogo.visible = False
+        evento.page.update(contenido)
+
+    async def ver_todos(evento, destino=clave_catalogo):
+        if not catalogo.visible:
+            encabezado_seccion.value = "Productos destacados"
+            productos.controls = destacados
+            titulo_catalogo.visible = catalogo.visible = True
+            evento.page.update(contenido)
+        await evento.page.scroll_to(scroll_key=destino, duration=350)
+
+    async def ver_producto(evento):
+        await ver_todos(evento, clave_producto)
+
     contenido = ft.Column(
         [
-            banner(),
-            categorias(),
-            ft.Container(titulo, margin=ft.Margin.only(top=10)),
-            ft.ResponsiveRow(
-                [tarjeta_producto(p, accion) for p in CATALOGO_PRODUCTOS if p["destacado"]],
-                spacing=18, run_spacing=18,
-            ),
-            ft.Container(
-                ft.Text("Todos los productos", size=25, color=TINTA,
-                        weight=ft.FontWeight.BOLD, style=ft.TextStyle(letter_spacing=-0.6)),
-                key=clave_catalogo, margin=ft.Margin.only(top=10),
-            ),
-            ft.ResponsiveRow(
-                [tarjeta_producto(p, accion) for p in CATALOGO_PRODUCTOS],
-                spacing=18, run_spacing=18,
-            ) if CATALOGO_PRODUCTOS else ft.Text("No hay productos disponibles.", color=GRIS),
+            banner(ver_producto),
+            categorias(filtrar, ver_todos),
+            ft.Container(encabezado_seccion, margin=ft.Margin.only(top=10)),
+            productos,
+            titulo_catalogo,
+            catalogo,
         ],
         width=ANCHO_MAXIMO, spacing=20, tight=True,
         horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
