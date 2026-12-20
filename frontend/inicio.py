@@ -317,43 +317,42 @@ def pagina_inicio():
                 weight=ft.FontWeight.BOLD, style=ft.TextStyle(letter_spacing=-0.6)),
         key=clave_catalogo, margin=ft.Margin.only(top=10),
     )
-    tarjetas = []
-    for producto in CATALOGO_PRODUCTOS:
-        tarjeta = tarjeta_producto(producto, accion)
-        if producto["id"] == id_producto_banner:
-            tarjeta.key = clave_producto
-        tarjetas.append(tarjeta)
     catalogo = ft.ResponsiveRow(
-        tarjetas,
+        [tarjeta_producto(p, accion) for p in CATALOGO_PRODUCTOS],
         spacing=18, run_spacing=18,
     ) if CATALOGO_PRODUCTOS else ft.Text("No hay productos disponibles.", color=GRIS)
 
-    def filtrar(evento):
-        categoria = evento.control.data
-        encabezado_seccion.value = categoria
-        productos.controls = [
-            tarjeta_producto(p, accion) for p in CATALOGO_PRODUCTOS
-            if p["categoria"] == categoria
-        ]
+    def mostrar_seleccion(evento, titulo, seleccion):
+        encabezado_seccion.value = titulo
+        productos.controls = [tarjeta_producto(p, accion) for p in seleccion]
         titulo_catalogo.visible = catalogo.visible = False
         evento.page.update(contenido)
 
-    async def ver_todos(evento, destino=clave_catalogo):
+    def filtrar(evento):
+        categoria = evento.control.data
+        seleccion = [p for p in CATALOGO_PRODUCTOS if p["categoria"] == categoria]
+        mostrar_seleccion(evento, categoria, seleccion)
+
+    async def ver_todos(evento):
         if not catalogo.visible:
             encabezado_seccion.value = "Productos destacados"
             productos.controls = destacados
             titulo_catalogo.visible = catalogo.visible = True
             evento.page.update(contenido)
-        await evento.page.scroll_to(scroll_key=destino, duration=350)
+        await evento.page.scroll_to(scroll_key=clave_catalogo, duration=350)
 
     async def ver_producto(evento):
-        await ver_todos(evento, clave_producto)
+        for producto in CATALOGO_PRODUCTOS:
+            if producto["id"] == id_producto_banner:
+                mostrar_seleccion(evento, producto["nombre"], [producto])
+                await evento.page.scroll_to(scroll_key=clave_producto, duration=350)
+                return
 
     contenido = ft.Column(
         [
             banner(ver_producto),
             categorias(filtrar, ver_todos),
-            ft.Container(encabezado_seccion, margin=ft.Margin.only(top=10)),
+            ft.Container(encabezado_seccion, key=clave_producto, margin=ft.Margin.only(top=10)),
             productos,
             titulo_catalogo,
             catalogo,

@@ -4,7 +4,7 @@
 
 Este proyecto forma parte del curso Desarrollo de Software con Inteligencia Artificial de COA (Cursos Online Avanzados).
 
-Estamos desarrollando una tienda web de productos tecnológicos utilizando Python y Flet 1.0.5.
+Estamos desarrollando una tienda web de productos tecnológicos utilizando Python y Flet 1.1.4.
 
 El proyecto se desarrollará progresivamente durante el curso. El código debe ser profesional, sencillo, mantenible y comprensible para estudiantes principiantes.
 
@@ -70,7 +70,7 @@ Reutiliza las herramientas y dependencias disponibles.
 
 No instales, actualices, desinstales ni reemplaces dependencias automáticamente.
 
-Respeta estrictamente Flet 1.0.5 y las versiones establecidas para el proyecto.
+Respeta estrictamente Flet 1.1.4 y las versiones establecidas para el proyecto.
 
 Si realmente necesitas una dependencia nueva o modificar una existente, explica por qué y solicita autorización antes de hacerlo.
 
@@ -150,13 +150,13 @@ No continúes con otras funcionalidades, no hagas mejoras adicionales y no reali
 
 Una vez completada la tarea solicitada, detente inmediatamente.
 
-### Regla 16. Garantiza la compatibilidad estricta con Flet 1.0.5
+### Regla 16. Garantiza la compatibilidad estricta con Flet 1.1.4
 
 Esta regla es obligatoria en todas las implementaciones que involucren Flet.
 
 **A. Verificación del entorno**
 
-Comprueba cuando corresponda que el intérprete de Python utilizado por el proyecto tenga instalada la versión Flet 1.0.5.
+Comprueba cuando corresponda que el intérprete de Python utilizado por el proyecto tenga instalada la versión Flet 1.1.4.
 
 Respeta la dependencia establecida en `requirements.txt`.
 
@@ -166,7 +166,7 @@ No cambies de intérprete ni modifiques las versiones instaladas sin autorizaci�
 
 Cuando necesites utilizar componentes, métodos, propiedades, eventos o constantes de Flet cuya compatibilidad no esté confirmada, utiliza Context7 MCP si está disponible.
 
-Solicita específicamente documentación y ejemplos correspondientes a Flet 1.0.5.
+Solicita específicamente documentación y ejemplos correspondientes a Flet 1.1.4.
 
 Si Context7 no dispone de documentación de esa versión exacta, indícalo claramente.
 
@@ -189,7 +189,7 @@ Verifica directamente en la biblioteca instalada:
 
 No inventes propiedades, métodos ni componentes.
 
-No mezcles sintaxis de Flet 0.x con Flet 1.0.5.
+No mezcles sintaxis de Flet 0.x con Flet 1.1.4.
 
 **D. Reutilización de componentes compatibles**
 
@@ -278,7 +278,7 @@ Finaliza indicando:
 
 "He consultado AGENTS.md y respetado las 16 reglas permanentes de desarrollo de COA."
 
-Indica también el resultado de las comprobaciones de compatibilidad con Flet 1.0.5, cuando corresponda.
+Indica también el resultado de las comprobaciones de compatibilidad con Flet 1.1.4, cuando corresponda.
 
 Si alguna regla no pudo cumplirse, indícalo expresamente y explica el motivo. No utilices la confirmación de cumplimiento si realmente no se respetaron todas las reglas.
 
